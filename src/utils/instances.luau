@@ -28,7 +28,7 @@ local function promiseRemoteEvent(name: string): Promise.Promise<RemoteEvent>
 	end
 
 	return Promise.fromEvent(container.ChildAdded, function(child)
-		return child:IsA("RemoteEvent") and child.Name == name
+		return child:IsA("BaseRemoteEvent") and child.Name == name
 	end)
 end
 
